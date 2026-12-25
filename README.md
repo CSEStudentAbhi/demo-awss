@@ -56,4 +56,5 @@ npm run build
 - Session JWTs are stored in `HttpOnly`, `SameSite=Strict` cookies; they are not exposed to browser JavaScript.
 - Passwords are hashed with bcrypt. Authentication requests are rate limited.
 - Set `NODE_ENV=production` behind HTTPS so session cookies are marked `Secure`.
+- For a temporary HTTP-only demo, `COOKIE_SECURE=false` can override that setting; do not use it for real credentials or sensitive data.
 - Restrict `CLIENT_URL` to the exact trusted frontend origin. For a production deployment, also consider email verification, password recovery, audit logging, and a managed secrets store.

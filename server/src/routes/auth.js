@@ -5,10 +5,14 @@ import { requireAuth } from "../middleware/auth.js";
 
 const router = Router();
 
+function secureSessionCookie() {
+  return process.env.COOKIE_SECURE === "false" ? false : process.env.NODE_ENV === "production";
+}
+
 function cookieOptions() {
   return {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
+    secure: secureSessionCookie(),
     sameSite: "strict",
     path: "/",
     maxAge: 8 * 60 * 60 * 1000,
@@ -72,7 +76,7 @@ router.post("/login", async (req, res, next) => {
 router.post("/logout", (_req, res) => {
   res.clearCookie("session", {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
+    secure: secureSessionCookie(),
     sameSite: "strict",
     path: "/",
   });
