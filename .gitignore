@@ -4,3 +4,6 @@ dist/
 *.pem
 .DS_Store
 npm-debug.log*
+
+demo.pem
+demp copy.pem
