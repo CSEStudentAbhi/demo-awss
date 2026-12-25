@@ -21,6 +21,7 @@ if (process.env.JWT_SECRET.length < 32) {
 
 const app = express();
 app.disable("x-powered-by");
+app.set("trust proxy", "loopback");
 app.use(helmet());
 app.use(cors({ origin: process.env.CLIENT_URL, credentials: true }));
 app.use(express.json({ limit: "10kb" }));
@@ -52,6 +53,6 @@ const mongoOptions = process.env.MONGODB_DATABASE
   ? { dbName: process.env.MONGODB_DATABASE }
   : {};
 await mongoose.connect(process.env.MONGODB_URI, mongoOptions);
-app.listen(port, () => {
+app.listen(port, "127.0.0.1", () => {
   console.log(`API listening on port ${port}`);
 });
