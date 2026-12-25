@@ -25,7 +25,7 @@ Authorization is enforced by the API, not only by the React interface. Public re
    npm install
    ```
 
-2. Set `MONGODB_URI` in `server/.env` to your Atlas `mongodb+srv://` connection string, replace `JWT_SECRET` with a random value of at least 32 characters, and allow your development machine's IP in the cluster network access settings.
+2. Set `MONGODB_URI` in `server/.env` to your Atlas `mongodb+srv://` connection string, optionally set `MONGODB_DATABASE` to select the database, replace `JWT_SECRET` with a random value of at least 32 characters, and allow your development machine's IP in the cluster network access settings.
 3. Start the API and React development server:
 
    ```sh

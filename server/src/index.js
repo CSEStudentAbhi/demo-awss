@@ -48,7 +48,10 @@ app.use((error, _req, res, _next) => {
 });
 
 const port = Number(process.env.PORT) || 5000;
-await mongoose.connect(process.env.MONGODB_URI);
+const mongoOptions = process.env.MONGODB_DATABASE
+  ? { dbName: process.env.MONGODB_DATABASE }
+  : {};
+await mongoose.connect(process.env.MONGODB_URI, mongoOptions);
 app.listen(port, () => {
   console.log(`API listening on port ${port}`);
 });

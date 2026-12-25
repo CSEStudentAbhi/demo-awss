@@ -11,7 +11,10 @@ if (ADMIN_PASSWORD.length < 12) {
 }
 
 try {
-  await mongoose.connect(MONGODB_URI);
+  const mongoOptions = process.env.MONGODB_DATABASE
+    ? { dbName: process.env.MONGODB_DATABASE }
+    : {};
+  await mongoose.connect(MONGODB_URI, mongoOptions);
   const existing = await User.findOne({ email: ADMIN_EMAIL.toLowerCase().trim() });
   if (existing) {
     if (existing.role !== "admin") {
